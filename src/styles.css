@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Manrope", ui-sans-serif, sans-serif;
+  --color-ink: #111214;
+  --color-panel: #191a1d;
+  --color-violet-glow: #335fff;
+  --animate-float: float 5s ease-in-out infinite;
+  --animate-pulse-soft: pulse-soft 2.5s ease-in-out infinite;
+  @keyframes float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-12px) rotate(2deg); } }
+  @keyframes pulse-soft { 0%, 100% { opacity: .5; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.04); } }
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; background: #111214; color-scheme: dark; }
+  body { margin: 0; min-width: 320px; color: #f7f7ff; background: #111214; }
+  button, a, select { font: inherit; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  button:focus-visible, a:focus-visible, select:focus-visible { outline: 2px solid #a78bfa; outline-offset: 3px; }
+  select, select option { color: #f8fafc; background-color: #111426; }
+}
+
+@layer components {
+  .shell { width: min(1180px, calc(100% - 2rem)); margin-inline: auto; }
+  .glass { background: rgba(17,19,31,.94); border: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(18px); }
+  .grain::after { display: none; }
+  .hero-cover { background-image: linear-gradient(90deg, #111214 4%, rgba(17,18,20,.82) 42%, rgba(17,18,20,.28) 76%), linear-gradient(0deg, #111214 0%, transparent 32%), url('/assets/gacha-hero.png'); background-position: center; background-size: cover; }
+  .soft-grid { background-color: #151724; background-image: linear-gradient(rgba(125,116,164,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(125,116,164,.055) 1px, transparent 1px); background-size: 42px 42px; }
+  .text-gradient { color: #fff; background: none; }
+  .scrollbar-none { scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+  .card-shine::after { content: ""; position: absolute; inset: 0; transform: translateX(-130%) skewX(-18deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.16), transparent); transition: transform .75s ease; }
+  .group:hover .card-shine::after { transform: translateX(130%) skewX(-18deg); }
+  .roll-shimmer { position: relative; isolation: isolate; overflow: hidden; }
+  .roll-shimmer::before { content: ""; position: absolute; z-index: -1; inset: 0; transform: translateX(-120%); background: linear-gradient(100deg, transparent 20%, rgba(255,255,255,.16) 48%, transparent 75%); animation: roll-shimmer 3.8s ease-in-out infinite; }
+  .friendly-orbit { animation: friendly-orbit 12s linear infinite; }
+  .friendly-orbit-reverse { animation: friendly-orbit 18s linear infinite reverse; }
+  @keyframes roll-shimmer { 0%, 58% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+  @keyframes friendly-orbit { to { transform: rotate(360deg); } }
+}
+
+@media (max-width: 700px) {
+  .hero-cover { background-position: 64% center; background-image: linear-gradient(90deg, rgba(17,18,20,.97), rgba(17,18,20,.62)), linear-gradient(0deg, #111214, transparent 50%), url('/assets/gacha-hero.png'); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
